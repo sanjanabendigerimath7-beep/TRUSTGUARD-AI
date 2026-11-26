@@ -1,0 +1,7 @@
+<div class="graph-wrap"><h2>{{ graph_title }}</h2>
+<svg viewBox="0 0 550 355" role="img" aria-label="Network graph of account relationships">
+{% for edge in edges %}{% set source = (nodes|selectattr('id','equalto',edge.source)|first) %}{% set target = (nodes|selectattr('id','equalto',edge.target)|first) %}
+<line x1="{{ source.x }}" y1="{{ source.y }}" x2="{{ target.x }}" y2="{{ target.y }}" stroke="#D4C5B0" stroke-width="2" opacity=".75"/>
+{% endfor %}
+{% for node in nodes %}<g><circle cx="{{ node.x }}" cy="{{ node.y }}" r="9" fill="{% if node.kind == 'selected' %}#9A7B4F{% elif node.kind == 'fake' or node.kind == 'bot' %}#A35D54{% else %}#D4C5B0{% endif %}" stroke="#9A7B4F" stroke-width="1.2"/><text x="{{ node.x }}" y="{{ node.y + 22 }}" text-anchor="middle" fill="#1C1917" font-size="10">{{ node.label }}</text></g>{% endfor %}
+</svg><p class="legend">Taupe: related/other record · Muted red: high-scoring record · Bronze: selected account</p></div>

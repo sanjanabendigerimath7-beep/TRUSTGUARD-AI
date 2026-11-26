@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doppelganger Results | TRUSTGUARD AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:25px 14px;background:#071426;color:#fff;font-family:Arial,sans-serif}.container{max-width:950px;margin:auto}.panel,.graph-wrap{background:#10243b;border:1px solid #1d4960;border-radius:13px;padding:25px;margin:18px 0}h1,h2,h3{color:#35d6cf}h1{text-align:center}.sub{text-align:center;color:#c2d1df}.score{text-align:center;font-size:48px;color:#35d6cf;margin:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:#091a2d;padding:16px;border-radius:9px}.card p,li{color:#c2d1df;line-height:1.7}.bar{height:12px;background:#071426;border-radius:20px;overflow:hidden}.fill{height:100%;background:#35d6cf}.graph-wrap h2{text-align:center}.graph-wrap svg{width:100%;height:auto;max-height:420px}.legend{text-align:center;color:#a9bdce;font-size:12px}.notice{background:#091a2d;color:#a9bdce;padding:14px;border-radius:8px;font-size:13px;line-height:1.6}.btn{display:block;text-align:center;background:#35d6cf;color:#071426;padding:13px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:20px}
+/* TRUSTGUARD AI — Warm Ivory / Bronze Theme */
+:root{
+  --background:#FAF8F5; --surface:#FFFFFF; --primary:#9A7B4F; --secondary:#D4C5B0;
+  --text:#1C1917; --text-muted:#756B60; --border:#E8E0D6; --hover:#836640;
+  --shadow-soft:0 6px 24px rgba(28,25,23,.06);
+}
+html{background:var(--background)}
+body{background:var(--background)!important;color:var(--text)!important;font-family:Inter,Arial,sans-serif!important;line-height:1.65}
+nav{background:var(--surface)!important;color:var(--primary)!important;border-bottom:1px solid var(--border);}
+.hero h1,h1,h2,h3,h4,.card h2{color:var(--text)!important}
+p,.sub,.muted,label,li{color:var(--text-muted)!important}
+.panel,.card,.graph-wrap,.metric,.metrics,.note{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow-soft);border-radius:14px}
+.card p,.panel p,.panel li,.graph-wrap p{color:var(--text-muted)!important}
+.options .card{background:var(--surface)!important}
+.btn,button,.btn-primary{background:var(--primary)!important;color:#fff!important;border:1px solid var(--primary)!important;transition:background .2s ease,transform .2s ease}
+.btn:hover,button:hover,.btn-primary:hover{background:var(--hover)!important;transform:translateY(-1px)}
+.secondary,.btn-secondary{background:var(--secondary)!important;color:var(--text)!important;border-color:var(--secondary)!important}
+input,textarea,select{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:8px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(154,123,79,.28);border-color:var(--primary)!important}
+.tag,.pill,.metric{background:#F3EEE7!important;color:var(--text)!important;border:1px solid var(--border)!important}
+.score,.fill{color:var(--primary)!important}.fill{background:var(--primary)!important}.bar{background:#E8E0D6!important}
+.notice,.hint{background:#F3EEE7!important;color:var(--text-muted)!important;border:1px solid var(--border)!important}
+.error{color:#A33A32!important}.fake{color:#A33A32!important}.bot{color:#8B692E!important}.ok{color:#477A61!important}
+table{background:var(--surface)!important;color:var(--text)!important}td,th{border-bottom:1px solid var(--border)!important;color:var(--text-muted)!important}
+footer{color:var(--text-muted)!important}
+a{color:var(--primary)}a:hover{color:var(--hover)}
+@media(max-width:600px){body{padding-left:12px;padding-right:12px}}
+
+</style></head><body><main class="container"><section class="panel"><h1>Comparison Complete</h1><p class="sub">@{{ account_a.username }} compared with @{{ account_b.username }}</p><div class="score">{{ risk_score }}%</div><p class="sub">Overall text similarity indicator · {{ status }}</p><div class="bar"><div class="fill" style="width:{{ risk_score }}%"></div></div><p class="sub">{{ message }}</p></section>
+<section class="panel"><h2>Compared account records</h2><div class="grid"><div class="card"><h3>@{{ account_a.username }}</h3><p>{{ account_a.display_name }} · {{ account_a.account_id }}</p><p>Dataset label: {{ account_a.account_type }}</p><p>Posts: {{ account_a.posts_count }}</p></div><div class="card"><h3>@{{ account_b.username }}</h3><p>{{ account_b.display_name }} · {{ account_b.account_id }}</p><p>Dataset label: {{ account_b.account_type }}</p><p>Posts: {{ account_b.posts_count }}</p></div></div></section>
+<section class="panel"><h2>RapidFuzz field similarity</h2><div class="grid">{% for name,score in scores.items() %}<div class="card"><h3>{{ name }}</h3><div class="score" style="font-size:28px">{{ score }}%</div><div class="bar"><div class="fill" style="width:{{ score }}%"></div></div></div>{% endfor %}</div></section>
+{% include "_graph.html" %}
+<section class="panel"><h2>Comparison details</h2><ul>{% for reason in reasons %}<li>{{ reason }}</li>{% endfor %}</ul><p class="notice">{{ note }}</p><a class="btn" href="/doppelganger">Compare another pair</a><a class="btn" href="/">Back to home</a></section></main></body></html>

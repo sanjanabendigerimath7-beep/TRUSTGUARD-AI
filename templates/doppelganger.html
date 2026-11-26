@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doppelganger Comparison | TRUSTGUARD AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:35px 15px;background:#071426;color:#fff;font-family:Arial,sans-serif}.panel{max-width:760px;margin:25px auto;background:#10243b;border:1px solid #1d4960;border-radius:14px;padding:30px}h1,h2{color:#35d6cf;text-align:center}p{color:#c2d1df;line-height:1.6;text-align:center;margin:12px 0 25px}label{display:block;margin:18px 0 7px;font-weight:bold}select,button{width:100%;padding:13px;border-radius:7px;font-size:15px}select{background:#091a2d;color:white;border:1px solid #34536d}button{margin-top:24px;background:#35d6cf;color:#071426;border:0;font-weight:bold;cursor:pointer}.back{display:block;text-align:center;color:#35d6cf;margin-top:20px}.error{color:#ff9b9b;text-align:center}
+/* TRUSTGUARD AI — Warm Ivory / Bronze Theme */
+:root{
+  --background:#FAF8F5; --surface:#FFFFFF; --primary:#9A7B4F; --secondary:#D4C5B0;
+  --text:#1C1917; --text-muted:#756B60; --border:#E8E0D6; --hover:#836640;
+  --shadow-soft:0 6px 24px rgba(28,25,23,.06);
+}
+html{background:var(--background)}
+body{background:var(--background)!important;color:var(--text)!important;font-family:Inter,Arial,sans-serif!important;line-height:1.65}
+nav{background:var(--surface)!important;color:var(--primary)!important;border-bottom:1px solid var(--border);}
+.hero h1,h1,h2,h3,h4,.card h2{color:var(--text)!important}
+p,.sub,.muted,label,li{color:var(--text-muted)!important}
+.panel,.card,.graph-wrap,.metric,.metrics,.note{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow-soft);border-radius:14px}
+.card p,.panel p,.panel li,.graph-wrap p{color:var(--text-muted)!important}
+.options .card{background:var(--surface)!important}
+.btn,button,.btn-primary{background:var(--primary)!important;color:#fff!important;border:1px solid var(--primary)!important;transition:background .2s ease,transform .2s ease}
+.btn:hover,button:hover,.btn-primary:hover{background:var(--hover)!important;transform:translateY(-1px)}
+.secondary,.btn-secondary{background:var(--secondary)!important;color:var(--text)!important;border-color:var(--secondary)!important}
+input,textarea,select{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:8px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(154,123,79,.28);border-color:var(--primary)!important}
+.tag,.pill,.metric{background:#F3EEE7!important;color:var(--text)!important;border:1px solid var(--border)!important}
+.score,.fill{color:var(--primary)!important}.fill{background:var(--primary)!important}.bar{background:#E8E0D6!important}
+.notice,.hint{background:#F3EEE7!important;color:var(--text-muted)!important;border:1px solid var(--border)!important}
+.error{color:#A33A32!important}.fake{color:#A33A32!important}.bot{color:#8B692E!important}.ok{color:#477A61!important}
+table{background:var(--surface)!important;color:var(--text)!important}td,th{border-bottom:1px solid var(--border)!important;color:var(--text-muted)!important}
+footer{color:var(--text-muted)!important}
+a{color:var(--primary)}a:hover{color:var(--hover)}
+@media(max-width:600px){body{padding-left:12px;padding-right:12px}}
+
+</style></head><body><main class="panel"><h1>Doppelganger Detection</h1><p>Select two accounts from the available dataset. Their profile fields and posts will be compared automatically.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form action="/compare" method="post"><label for="account_a">First account</label><select name="account_a" id="account_a" required><option value="">Choose an account</option>{% for a in accounts %}<option value="{{ a.account_id }}">{{ a.username }} — {{ a.display_name }} ({{ a.account_id }})</option>{% endfor %}</select>
+<label for="account_b">Second account</label><select name="account_b" id="account_b" required><option value="">Choose another account</option>{% for a in accounts %}<option value="{{ a.account_id }}">{{ a.username }} — {{ a.display_name }} ({{ a.account_id }})</option>{% endfor %}</select>
+<button type="submit">Compare accounts</button></form><a class="back" href="/">← Back to home</a></main></body></html>

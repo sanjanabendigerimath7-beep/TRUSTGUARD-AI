@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title }} | TRUSTGUARD AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:25px 14px;background:#071426;color:white;font-family:Arial,sans-serif}.container{max-width:1100px;margin:auto}.panel,.item,.graph-wrap{background:#10243b;border:1px solid #1d4960;border-radius:13px;padding:22px;margin:18px 0}h1,h2,h3{color:#35d6cf}h1{text-align:center}.sub{text-align:center;color:#c2d1df;margin:10px 0 22px}.metrics{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.metric{background:#091a2d;padding:12px 18px;border-radius:8px;color:#c2d1df}.metric b{color:#35d6cf}.notice{color:#a9bdce;background:#091a2d;padding:13px;border-radius:8px;font-size:13px;line-height:1.6;margin-top:18px}.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.item{margin:0;padding:16px}.item h3{overflow-wrap:anywhere}.score{font-size:24px;color:#35d6cf;font-weight:bold}.muted{color:#a9bdce;font-size:13px}.bar{height:8px;background:#071426;border-radius:20px;margin:8px 0 12px;overflow:hidden}.fill{height:100%;background:#35d6cf}.graph-wrap{overflow:hidden}.graph-wrap h2{text-align:center}.graph-wrap svg{width:100%;height:auto;max-height:420px}.legend{text-align:center;color:#a9bdce;font-size:12px}.btn{display:inline-block;background:#35d6cf;color:#071426;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:18px}.center{text-align:center}
+/* TRUSTGUARD AI — Warm Ivory / Bronze Theme */
+:root{
+  --background:#FAF8F5; --surface:#FFFFFF; --primary:#9A7B4F; --secondary:#D4C5B0;
+  --text:#1C1917; --text-muted:#756B60; --border:#E8E0D6; --hover:#836640;
+  --shadow-soft:0 6px 24px rgba(28,25,23,.06);
+}
+html{background:var(--background)}
+body{background:var(--background)!important;color:var(--text)!important;font-family:Inter,Arial,sans-serif!important;line-height:1.65}
+nav{background:var(--surface)!important;color:var(--primary)!important;border-bottom:1px solid var(--border);}
+.hero h1,h1,h2,h3,h4,.card h2{color:var(--text)!important}
+p,.sub,.muted,label,li{color:var(--text-muted)!important}
+.panel,.card,.graph-wrap,.metric,.metrics,.note{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:var(--shadow-soft);border-radius:14px}
+.card p,.panel p,.panel li,.graph-wrap p{color:var(--text-muted)!important}
+.options .card{background:var(--surface)!important}
+.btn,button,.btn-primary{background:var(--primary)!important;color:#fff!important;border:1px solid var(--primary)!important;transition:background .2s ease,transform .2s ease}
+.btn:hover,button:hover,.btn-primary:hover{background:var(--hover)!important;transform:translateY(-1px)}
+.secondary,.btn-secondary{background:var(--secondary)!important;color:var(--text)!important;border-color:var(--secondary)!important}
+input,textarea,select{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:8px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(154,123,79,.28);border-color:var(--primary)!important}
+.tag,.pill,.metric{background:#F3EEE7!important;color:var(--text)!important;border:1px solid var(--border)!important}
+.score,.fill{color:var(--primary)!important}.fill{background:var(--primary)!important}.bar{background:#E8E0D6!important}
+.notice,.hint{background:#F3EEE7!important;color:var(--text-muted)!important;border:1px solid var(--border)!important}
+.error{color:#A33A32!important}.fake{color:#A33A32!important}.bot{color:#8B692E!important}.ok{color:#477A61!important}
+table{background:var(--surface)!important;color:var(--text)!important}td,th{border-bottom:1px solid var(--border)!important;color:var(--text-muted)!important}
+footer{color:var(--text-muted)!important}
+a{color:var(--primary)}a:hover{color:var(--hover)}
+@media(max-width:600px){body{padding-left:12px;padding-right:12px}}
+
+</style></head><body><main class="container"><section class="panel"><h1>{{ title }}</h1><p class="sub">{{ subtitle }}</p><div class="metrics"><div class="metric">Records scanned: <b>{{ total }}</b></div><div class="metric">Holdout accuracy: <b>{{ accuracy }}%</b></div><div class="metric">Training records: <b>{{ sample_count }}</b></div></div><p class="notice">Holdout accuracy is measured on a split of this synthetic dataset; it is not a real-world performance guarantee.</p></section>
+<section class="panel"><h2>Top ranked accounts</h2><p class="muted">Showing the 30 highest-scoring records. This scan used the CSV data automatically; no profile details were entered.</p><div class="results">{% for row in results %}<article class="item"><h3>@{{ row.username }}</h3><p class="muted">{{ row.display_name }} · {{ row.account_id }}</p><div class="score">{{ row.score }}%</div><div class="bar"><div class="fill" style="width:{{ row.score }}%"></div></div><p class="muted">Followers: {{ row.followers }} · Following: {{ row.following }}</p><p class="muted">Posts: {{ row.posts_count }} · Account age: {{ row.account_age_days }} days</p></article>{% endfor %}</div></section>
+{% include "_graph.html" %}
+<section class="panel"><p class="notice">{{ note }}</p><div class="center"><a class="btn" href="/">Back to home</a></div></section></main></body></html>
